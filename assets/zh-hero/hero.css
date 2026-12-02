@@ -1,0 +1,70 @@
+/* 北窗光 中文首页首屏（定稿）：暖纸底 #ECE7DC、字 #1B1713、「光」朱红 #C2381F */
+@font-face{font-family:"NWL Grot";font-weight:900;font-style:normal;font-display:block;src:url("fonts/nwl-grot-900.woff2") format("woff2")}
+@font-face{font-family:"NWL Grot";font-weight:500;font-style:normal;font-display:block;src:url("fonts/nwl-grot-500.woff2") format("woff2")}
+
+html.zh-home{--h-bg:#ECE7DC;--h-ink:#1B1713;--h-accent:#C2381F;--h-soft:rgba(27,23,19,.58);--h-line:rgba(27,23,19,.16);--h-pre:#1B1713;--h-pre-fg:#ECE7DC;--h-f:"NWL Grot",system-ui,sans-serif;--h-pad:clamp(16px,2vw,32px)}
+
+html.zh-home body.zh-home{margin:0;background:var(--h-bg);color:var(--h-ink);font-family:var(--h-f)}
+body.zh-home.is-locked{overflow:hidden}
+.zh-stage :is(a,p,h1,span,div,header),.zh-pre :is(p,span,b,div){font-family:var(--h-f)}
+
+.zh-stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--h-bg);color:var(--h-ink)}
+
+/* 细线网格：竖线在 12.5% 与 62.5%（桌面），横线在 50% */
+.zh-grid i{position:absolute;background:var(--h-line);display:block}
+.zh-grid .g1{left:12.5%;top:0;bottom:0;width:1px;clip-path:inset(0 0 100% 0)}
+.zh-grid .g2{left:62.5%;top:0;bottom:0;width:1px;clip-path:inset(0 0 100% 0)}
+.zh-grid .g3{left:0;right:0;top:50%;height:1px;clip-path:inset(0 100% 0 0)}
+
+/* 超大字：四边出血 */
+.zh-type{position:absolute;inset:0;margin:0;font-weight:900;color:var(--h-ink);line-height:1;z-index:1;pointer-events:none;opacity:0}
+.zh-type span{position:absolute;display:block;white-space:nowrap;font-size:var(--h-S);letter-spacing:0;line-height:1;font-weight:900}
+.zh-type em{font-style:normal;color:var(--h-accent)}
+html.zh-home{--h-S:min(36vw,57vh)}
+.zh-type .c1{left:-.09em;top:-.16em}
+.zh-type .c2{left:.91em;top:-.16em}
+.zh-type .c3{right:-.1em;top:.78em}
+
+/* 顶栏（与大字叠色用 difference） */
+.zh-nav{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:20px var(--h-pad) 0;color:#D1D0C9;mix-blend-mode:difference;font-size:13px;font-weight:500;letter-spacing:.02em;opacity:0}
+.zh-nav a{color:inherit;text-decoration:none}
+.zh-nav .nl{position:static}
+.zh-nav .nl a:nth-child(2){position:absolute;left:calc(12.5% + 10px)}
+.zh-nav .nl a:nth-child(3){position:absolute;left:calc(37.5% + 10px)}
+.zh-nav .nl a:nth-child(4){position:absolute;left:calc(62.5% + 10px)}
+.zh-nav .plus{font-weight:900;font-size:20px;line-height:1;margin-right:2px}
+.zh-nav .nr{display:flex;gap:28px}
+
+/* 小字 */
+.zh-s{position:absolute;z-index:4;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.02em;color:var(--h-ink);opacity:0}
+.zh-s.cap{left:calc(12.5% + 10px);bottom:calc(var(--h-pad) + 36px)}
+.zh-s.cap b{display:block;font-weight:500}
+.zh-s.desc{left:calc(12.5% + 10px);bottom:calc(var(--h-pad) + 108px);font-size:clamp(15px,1.5vw,22px);line-height:1.6;max-width:23em;font-weight:500;letter-spacing:.01em}
+.zh-s.down{left:calc(62.5% + 10px);bottom:calc(var(--h-pad) + 36px)}
+.zh-s a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* 载入层 */
+.zh-pre{position:fixed;inset:0;z-index:9000;background:var(--h-bg);color:var(--h-ink);will-change:transform,opacity}
+.zh-pre .pf{position:absolute;inset:0;background:var(--h-pre);opacity:0}
+.zh-pre .pt{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:clamp(15px,1.4vw,20px);font-weight:500;letter-spacing:.04em;transform:translateY(-50%);opacity:0}
+.zh-pre .pt2{color:var(--h-pre-fg)}
+.zh-pre .pn{position:absolute;left:0;right:0;bottom:var(--h-pad);text-align:center;font-size:11px;font-weight:500;letter-spacing:.06em;opacity:0}
+.zh-pre .pn b{font-weight:900;font-variant-numeric:tabular-nums}
+
+@media (max-width:768px){
+  html.zh-home{--h-S:min(80vw,36.9vh)}
+  .zh-grid .g1{left:50%}
+  .zh-grid .g2{display:none}
+  .zh-type .c1{left:-.07em;top:-.2em}
+  .zh-type .c2{left:auto;right:-.08em;top:.8em}
+  .zh-type .c3{right:auto;left:-.07em;top:1.77em}
+  .zh-nav{font-size:12px;padding-top:16px}
+  .zh-nav .nl a:nth-child(2){left:calc(var(--h-pad) + 40px)}
+  .zh-nav .nl a:nth-child(3){left:calc(var(--h-pad) + 88px)}
+  .zh-nav .nl a:nth-child(4){display:none}
+  .zh-s.cap{display:none}
+  .zh-s.down{left:auto;right:var(--h-pad);bottom:calc(var(--h-pad) + 28px)}
+  /* 说明放在「窗」左侧的空白窄列里，不压任何笔画 */
+  .zh-s.desc{left:var(--h-pad);right:auto;top:calc(var(--h-S) * .95);bottom:auto;width:calc(100vw - var(--h-S) * .87 - var(--h-pad) * 2 - 4px);font-size:12px;line-height:1.75;max-width:none;letter-spacing:0}
+}
+@media (prefers-reduced-motion:reduce){.zh-pre{display:none}}
