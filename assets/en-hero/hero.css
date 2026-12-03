@@ -62,37 +62,27 @@ html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--navClear:56px;
 .en-pre .pn b{font-weight:500;font-variant-numeric:tabular-nums}
 
 @media (max-width:768px){
-  /* Phone, scheme A (default). Words are wider than the screen and cropped from one side (North on the left, Window on the
+  /* Phone. Words are wider than the screen and cropped from one side (North on the right, Window on the left, Light pushed
      right); Window stays on one line. North sits at the top, Window in the middle, Light on the bottom edge, and the two
      equal gaps between them hold the text. --m: size unit (screen width, limited by height on short phones). */
   html.en-home{--navClear:50px;--m:min(1vw,calc(.5*var(--vh)));
-    --fN:calc(50*var(--m));--fW:calc(33.6*var(--m));--fL:calc(52.5*var(--m));
+    --fN:calc(44*var(--m));--fW:calc(33*var(--m));--fL:calc(56*var(--m));
     --bN:calc(var(--navClear) + .74*var(--fN));--bL:calc(100*var(--vh) - 3*var(--m));
     --G:calc((var(--bL) - .73*var(--fL) - var(--bN) - .74*var(--fW)) / 2);
     --bW:calc(var(--bN) + var(--G) + .74*var(--fW))}
   .en-grid .g1{left:50%}
   .en-grid .g2{display:none}
   .en-type .w{letter-spacing:0}
-  .en-type .w1{left:-.415em;right:auto;top:calc(var(--bN) - var(--asc)*var(--fN))}
-  .en-type .w2{left:-.02em;right:auto;top:calc(var(--bW) - var(--asc)*var(--fW))}
-  .en-type .w3{left:-.04em;right:auto;top:calc(var(--bL) - var(--asc)*var(--fL))}
+  .en-type .w1{left:-.03em;right:auto;top:calc(var(--bN) - var(--asc)*var(--fN))}
+  .en-type .w2{left:-.31em;right:auto;top:calc(var(--bW) - var(--asc)*var(--fW))}
+  .en-type .w3{left:auto;right:-.05em;top:calc(var(--bL) - var(--asc)*var(--fL))}
   .en-nav{font-size:12px;padding-top:16px}
   .en-nav .nl a:nth-child(2){left:calc(var(--h-pad) + 40px)}
   .en-nav .nl a:nth-child(3){left:calc(var(--h-pad) + 96px)}
   .en-nav .nl a:nth-child(4){display:none}
-  /* A: description in the gap under North; caption + View work in the gap above Light */
-  .en-s.desc{left:var(--h-pad);right:auto;bottom:auto;top:calc(var(--bN) + var(--G) / 2 - 33px);width:min(84vw,24em);font-size:13px;line-height:1.65;max-width:none}
-  .en-s.cap{display:block;left:var(--h-pad);bottom:auto;top:calc(var(--bW) + var(--G) / 2 - 18px);font-size:12px}
-  .en-s.down{left:auto;right:var(--h-pad);bottom:auto;top:calc(var(--bW) + var(--G) / 2 - 11px)}
-
-  /* Scheme B (?m=b): mirrored crops (Window cropped on the left, North on the right, Light pushed right);
-     description sits right-aligned in the upper gap; View work (left) and caption (right) in the lower gap. */
-  html.en-m-b{--fN:calc(44*var(--m));--fW:calc(33*var(--m));--fL:calc(56*var(--m))}
-  html.en-m-b .en-type .w1{left:-.03em}
-  html.en-m-b .en-type .w2{left:-.31em}
-  html.en-m-b .en-type .w3{left:auto;right:-.05em}
-  html.en-m-b .en-s.desc{left:auto;right:var(--h-pad);top:calc(var(--bN) + var(--G) / 2 - 44px);width:min(66vw,18em)}
-  html.en-m-b .en-s.cap{left:auto;right:var(--h-pad);text-align:right;top:calc(var(--bW) + var(--G) / 2 - 18px)}
-  html.en-m-b .en-s.down{left:var(--h-pad);right:auto;top:calc(var(--bW) + var(--G) / 2 - 11px)}
+  /* description right-aligned in the upper gap; View work (left) and caption (right) in the lower gap */
+  .en-s.desc{left:auto;right:var(--h-pad);bottom:auto;top:calc(var(--bN) + var(--G) / 2 - 44px);width:min(66vw,18em);font-size:13px;line-height:1.65;max-width:none}
+  .en-s.cap{display:block;left:auto;right:var(--h-pad);text-align:right;bottom:auto;top:calc(var(--bW) + var(--G) / 2 - 18px);font-size:12px}
+  .en-s.down{left:var(--h-pad);right:auto;bottom:auto;top:calc(var(--bW) + var(--G) / 2 - 11px)}
 }
 @media (prefers-reduced-motion:reduce){.en-pre{display:none}}
