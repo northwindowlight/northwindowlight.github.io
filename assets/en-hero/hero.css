@@ -21,12 +21,18 @@ body.en-home.is-locked{overflow:hidden}
 
 /* Oversized words, cropped by the screen edges. Each word has its own size (--f*) and baseline (--b*), so the three rows
    interlock: North hangs from the top, Window crosses the middle and bleeds right, Light (italic) sits on the bottom edge. */
-html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--navClear:62px;--fN:calc(40.8*var(--d));--fW:calc(49*var(--d));--fL:calc(39.4*var(--d));--bN0:calc(26.5*var(--d));--bN:calc(var(--navClear) + var(--asc)*var(--fN));--bL:calc(100*var(--vh) - 7.5*var(--d));--bW:calc((var(--bN0) + var(--bL)) / 2 + 2*var(--d) + .35*(var(--bN) - var(--bN0)))}
+html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--navClear:56px;
+  --fN:calc(36*var(--d));--fW:calc(43.2*var(--d));--fL:calc(34.8*var(--d));
+  /* rows are stacked from the top with a fixed breathing gap between words (>= .1em); spare height goes to the gaps and Light bleeds off the bottom */
+  --bN:calc(var(--navClear) + .74*var(--fN));
+  --bW0:calc(var(--bN) + .78*var(--fW));
+  --bL0:calc(var(--bW0) + .86*var(--fL));
+  --e:max(0px,calc(100*var(--vh) - 2.5*var(--d) - var(--bL0)));
+  --bW:calc(var(--bW0) + .45*var(--e));--bL:calc(var(--bL0) + var(--e))}
 @supports (height:1svh){html.en-home{--vh:1svh}}
 .en-type{position:absolute;inset:0;margin:0;color:var(--h-ink);z-index:1;pointer-events:none;opacity:0}
 .en-type .w{position:absolute;display:block;white-space:nowrap;font-family:var(--h-serif);font-weight:var(--h-w);line-height:1;letter-spacing:-.025em;font-variant-ligatures:none;font-kerning:none}
 .en-type .l{display:inline-block;will-change:transform}
-.en-type .brk{display:none}
 .en-type em{font-style:italic;color:var(--h-accent)}
 .en-type .w1{font-size:var(--fN);left:-.035em;top:calc(var(--bN) - var(--asc) * var(--fN))}
 .en-type .w2{font-size:var(--fW);right:-.07em;top:calc(var(--bW) - var(--asc) * var(--fW))}
@@ -44,7 +50,7 @@ html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--navClear:62px;--fN
 .en-s{position:absolute;z-index:4;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.02em;color:var(--h-ink);opacity:0}
 .en-s.cap{left:calc(var(--fL) * 1.95 + 40px);bottom:calc(var(--h-pad) + 36px)}
 .en-s.cap b{display:block;font-weight:500}
-.en-s.desc{left:calc(var(--fL) * 1.95 + 40px);bottom:calc(var(--h-pad) + 108px);font-size:clamp(14px,1.2vw,19px);line-height:1.55;width:calc(100vw - var(--fL) * 1.95 - 40px - var(--h-pad) - 8px);max-width:24em;font-weight:500;letter-spacing:.005em}
+.en-s.desc{left:calc(var(--fL) * 1.95 + 40px);bottom:calc(var(--h-pad) + 96px);font-size:clamp(14px,1.2vw,19px);line-height:1.55;width:calc(100vw - var(--fL) * 1.95 - 40px - var(--h-pad) - 8px);max-width:24em;font-weight:500;letter-spacing:.005em}
 .en-s.down{left:calc(var(--fL) * 1.95 + 40px);bottom:var(--h-pad)}
 .en-s a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
@@ -56,32 +62,37 @@ html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--navClear:62px;--fN
 .en-pre .pn b{font-weight:500;font-variant-numeric:tabular-nums}
 
 @media (max-width:768px){
-  /* Default scheme A: one-line Window, Chinese-like stagger (N left, W right, L left+bottom).
-     Words keep a comfortable size and tracking; description sits in the mid band; View work in the
-     right-hand gap beside Light. Nav has a clear strip above North. */
-  html.en-home{--navClear:52px;--m:min(1.06vw,calc(.55*var(--vh)));--fN:calc(34.2*var(--m));--fW:calc(29.8*var(--m));--fL:calc(38.5*var(--m));--bN:calc(var(--navClear) + var(--asc)*var(--fN));--bW:calc(var(--bN) + .36*var(--fN));--bL:calc(100*var(--vh) - 5.2*var(--m));--gapMid:calc((var(--bW) + .18*var(--fW) + var(--bL) - var(--asc)*var(--fL)) / 2)}
+  /* Phone, scheme A (default). Words are wider than the screen and cropped from one side (North on the left, Window on the
+     right); Window stays on one line. North sits at the top, Window in the middle, Light on the bottom edge, and the two
+     equal gaps between them hold the text. --m: size unit (screen width, limited by height on short phones). */
+  html.en-home{--navClear:50px;--m:min(1vw,calc(.5*var(--vh)));
+    --fN:calc(50*var(--m));--fW:calc(33.6*var(--m));--fL:calc(52.5*var(--m));
+    --bN:calc(var(--navClear) + .74*var(--fN));--bL:calc(100*var(--vh) - 3*var(--m));
+    --G:calc((var(--bL) - .73*var(--fL) - var(--bN) - .74*var(--fW)) / 2);
+    --bW:calc(var(--bN) + var(--G) + .74*var(--fW))}
   .en-grid .g1{left:50%}
   .en-grid .g2{display:none}
-  .en-type .w{letter-spacing:-.012em}
-  .en-type .brk{display:none}
-  .en-type .w1{left:-.04em;right:auto;top:calc(var(--bN) - var(--asc)*var(--fN))}
-  .en-type .w2{left:auto;right:-.06em;top:calc(var(--bW) - var(--asc)*var(--fW))}
-  .en-type .w3{left:-.05em;right:auto;top:calc(var(--bL) - var(--asc)*var(--fL))}
+  .en-type .w{letter-spacing:0}
+  .en-type .w1{left:-.415em;right:auto;top:calc(var(--bN) - var(--asc)*var(--fN))}
+  .en-type .w2{left:-.02em;right:auto;top:calc(var(--bW) - var(--asc)*var(--fW))}
+  .en-type .w3{left:-.04em;right:auto;top:calc(var(--bL) - var(--asc)*var(--fL))}
   .en-nav{font-size:12px;padding-top:16px}
   .en-nav .nl a:nth-child(2){left:calc(var(--h-pad) + 40px)}
   .en-nav .nl a:nth-child(3){left:calc(var(--h-pad) + 96px)}
   .en-nav .nl a:nth-child(4){display:none}
-  .en-s.cap{display:none}
-  .en-s.desc{left:var(--h-pad);right:auto;top:calc(var(--gapMid) - 2.8em);bottom:auto;width:min(82vw,24em);font-size:13.5px;line-height:1.7;max-width:none}
-  .en-s.down{left:auto;right:var(--h-pad);top:auto;bottom:calc(var(--h-pad) + 28px)}
+  /* A: description in the gap under North; caption + View work in the gap above Light */
+  .en-s.desc{left:var(--h-pad);right:auto;bottom:auto;top:calc(var(--bN) + var(--G) / 2 - 33px);width:min(84vw,24em);font-size:13px;line-height:1.65;max-width:none}
+  .en-s.cap{display:block;left:var(--h-pad);bottom:auto;top:calc(var(--bW) + var(--G) / 2 - 18px);font-size:12px}
+  .en-s.down{left:auto;right:var(--h-pad);bottom:auto;top:calc(var(--bW) + var(--G) / 2 - 11px)}
 
-  /* Scheme B (?m=b): opposite stagger — North and Light right, Window left.
-     Description and View work live in the left column beside Light. */
-  html.en-m-b{--fN:calc(30.5*var(--m));--fW:calc(32.4*var(--m));--fL:calc(40*var(--m));--bN:calc(var(--navClear) + var(--asc)*var(--fN));--bW:calc(var(--bN) + .58*var(--fN));--bL:calc(100*var(--vh) - 4.8*var(--m));--gapMid:calc((var(--bW) + .18*var(--fW) + var(--bL) - var(--asc)*var(--fL)) / 2)}
-  html.en-m-b .en-type .w1{left:auto;right:-.06em}
-  html.en-m-b .en-type .w2{left:-.05em;right:auto}
-  html.en-m-b .en-type .w3{left:auto;right:-.07em}
-  html.en-m-b .en-s.desc{left:var(--h-pad);width:min(46vw,15em);top:calc(var(--gapMid) - 5.2em);font-size:13.5px;line-height:1.75}
-  html.en-m-b .en-s.down{left:var(--h-pad);right:auto;bottom:calc(var(--h-pad) + 28px);top:auto}
+  /* Scheme B (?m=b): mirrored crops (Window cropped on the left, North on the right, Light pushed right);
+     description sits right-aligned in the upper gap; View work (left) and caption (right) in the lower gap. */
+  html.en-m-b{--fN:calc(44*var(--m));--fW:calc(33*var(--m));--fL:calc(56*var(--m))}
+  html.en-m-b .en-type .w1{left:-.03em}
+  html.en-m-b .en-type .w2{left:-.31em}
+  html.en-m-b .en-type .w3{left:auto;right:-.05em}
+  html.en-m-b .en-s.desc{left:auto;right:var(--h-pad);top:calc(var(--bN) + var(--G) / 2 - 44px);width:min(66vw,18em)}
+  html.en-m-b .en-s.cap{left:auto;right:var(--h-pad);text-align:right;top:calc(var(--bW) + var(--G) / 2 - 18px)}
+  html.en-m-b .en-s.down{left:var(--h-pad);right:auto;top:calc(var(--bW) + var(--G) / 2 - 11px)}
 }
 @media (prefers-reduced-motion:reduce){.en-pre{display:none}}
