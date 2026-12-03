@@ -21,7 +21,7 @@ body.en-home.is-locked{overflow:hidden}
 
 /* Oversized words, cropped by the screen edges. Each word has its own size (--f*) and baseline (--b*), so the three rows
    interlock: North hangs from the top, Window crosses the middle and bleeds right, Light (italic) sits on the bottom edge. */
-html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--fN:calc(40.8*var(--d));--fW:calc(49*var(--d));--fL:calc(39.4*var(--d));--bN:calc(26.5*var(--d));--bL:calc(100*var(--vh) - 7.5*var(--d));--bW:calc((var(--bN) + var(--bL)) / 2 + 2*var(--d))}
+html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--navClear:62px;--fN:calc(40.8*var(--d));--fW:calc(49*var(--d));--fL:calc(39.4*var(--d));--bN0:calc(26.5*var(--d));--bN:calc(var(--navClear) + var(--asc)*var(--fN));--bL:calc(100*var(--vh) - 7.5*var(--d));--bW:calc((var(--bN0) + var(--bL)) / 2 + 2*var(--d) + .35*(var(--bN) - var(--bN0)))}
 @supports (height:1svh){html.en-home{--vh:1svh}}
 .en-type{position:absolute;inset:0;margin:0;color:var(--h-ink);z-index:1;pointer-events:none;opacity:0}
 .en-type .w{position:absolute;display:block;white-space:nowrap;font-family:var(--h-serif);font-weight:var(--h-w);line-height:1;letter-spacing:-.025em;font-variant-ligatures:none;font-kerning:none}
@@ -56,21 +56,32 @@ html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--fN:calc(40.8*var(-
 .en-pre .pn b{font-weight:500;font-variant-numeric:tabular-nums}
 
 @media (max-width:768px){
-  /* phone: four tight rows (North / Win-dow / Light) fill the screen; the text sits in the one clear band.
-     --m is the size unit: full width on normal phones, limited by height on short ones. */
-  html.en-home{--m:min(1vw,calc(.47*var(--vh)));--fN:calc(44*var(--m));--fW:calc(63*var(--m));--fL:calc(56*var(--m));--bN:calc(31.3*var(--m));--bW:calc(77*var(--m));--bL:calc(100*var(--vh) - 6*var(--m))}
+  /* Default scheme A: one-line Window, Chinese-like stagger (N left, W right, L left+bottom).
+     Words keep a comfortable size and tracking; description sits in the mid band; View work in the
+     right-hand gap beside Light. Nav has a clear strip above North. */
+  html.en-home{--navClear:52px;--m:min(1.06vw,calc(.55*var(--vh)));--fN:calc(34.2*var(--m));--fW:calc(29.8*var(--m));--fL:calc(38.5*var(--m));--bN:calc(var(--navClear) + var(--asc)*var(--fN));--bW:calc(var(--bN) + .36*var(--fN));--bL:calc(100*var(--vh) - 5.2*var(--m));--gapMid:calc((var(--bW) + .18*var(--fW) + var(--bL) - var(--asc)*var(--fL)) / 2)}
   .en-grid .g1{left:50%}
   .en-grid .g2{display:none}
-  .en-type .w{letter-spacing:-.03em}
-  .en-type .brk{display:block;height:0}
-  .en-type .w2 .l.f{margin-left:0!important}
-  .en-type .w2{line-height:.75;left:-.04em;right:auto;top:calc(var(--bW) - .6935 * var(--fW))}
+  .en-type .w{letter-spacing:-.012em}
+  .en-type .brk{display:none}
+  .en-type .w1{left:-.04em;right:auto;top:calc(var(--bN) - var(--asc)*var(--fN))}
+  .en-type .w2{left:auto;right:-.06em;top:calc(var(--bW) - var(--asc)*var(--fW))}
+  .en-type .w3{left:-.05em;right:auto;top:calc(var(--bL) - var(--asc)*var(--fL))}
   .en-nav{font-size:12px;padding-top:16px}
   .en-nav .nl a:nth-child(2){left:calc(var(--h-pad) + 40px)}
   .en-nav .nl a:nth-child(3){left:calc(var(--h-pad) + 96px)}
   .en-nav .nl a:nth-child(4){display:none}
   .en-s.cap{display:none}
-  .en-s.desc{left:var(--h-pad);right:auto;top:calc(129.5*var(--m));bottom:auto;width:min(90vw,340px);font-size:13px;line-height:1.6;max-width:none}
-  .en-s.down{left:var(--h-pad);top:calc(129.5*var(--m) + 76px);bottom:auto}
+  .en-s.desc{left:var(--h-pad);right:auto;top:calc(var(--gapMid) - 2.8em);bottom:auto;width:min(82vw,24em);font-size:13.5px;line-height:1.7;max-width:none}
+  .en-s.down{left:auto;right:var(--h-pad);top:auto;bottom:calc(var(--h-pad) + 28px)}
+
+  /* Scheme B (?m=b): opposite stagger — North and Light right, Window left.
+     Description and View work live in the left column beside Light. */
+  html.en-m-b{--fN:calc(30.5*var(--m));--fW:calc(32.4*var(--m));--fL:calc(40*var(--m));--bN:calc(var(--navClear) + var(--asc)*var(--fN));--bW:calc(var(--bN) + .58*var(--fN));--bL:calc(100*var(--vh) - 4.8*var(--m));--gapMid:calc((var(--bW) + .18*var(--fW) + var(--bL) - var(--asc)*var(--fL)) / 2)}
+  html.en-m-b .en-type .w1{left:auto;right:-.06em}
+  html.en-m-b .en-type .w2{left:-.05em;right:auto}
+  html.en-m-b .en-type .w3{left:auto;right:-.07em}
+  html.en-m-b .en-s.desc{left:var(--h-pad);width:min(46vw,15em);top:calc(var(--gapMid) - 5.2em);font-size:13.5px;line-height:1.75}
+  html.en-m-b .en-s.down{left:var(--h-pad);right:auto;bottom:calc(var(--h-pad) + 28px);top:auto}
 }
 @media (prefers-reduced-motion:reduce){.en-pre{display:none}}

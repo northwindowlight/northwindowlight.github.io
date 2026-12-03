@@ -1,5 +1,6 @@
 /* North Window Light English home hero: restrained intro (no external libraries) */
 (function () {
+  if (/[?&]m=b(?:&|$)/.test(location.search)) document.documentElement.classList.add('en-m-b');
   var q = function (s) { return document.querySelector(s); };
   var qa = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var capture = new URLSearchParams(location.search).has('capture');
