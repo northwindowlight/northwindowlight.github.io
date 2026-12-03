@@ -16,6 +16,24 @@
   var T = { count: 0.3, dark: 2.0, collapse: 3.3, reveal: 3.8, ui: 4.6 };
   T.total = 6.0;
 
+
+  // Language switch: the link that changes language marks the next home load, so the intro plays again.
+  // Returning to the home page inside the same visit still skips the intro.
+  var SW = 'nwlLangSwitch';
+  var homePath = function (p) { return p.replace(/index\.html$/, ''); };
+  qa('a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { sessionStorage.setItem(SW, JSON.stringify({ to: homePath(a.pathname), t: Date.now() })); } catch (e) {}
+    });
+  });
+  function viaSwitch() {
+    try {
+      var v = JSON.parse(sessionStorage.getItem(SW) || 'null');
+      sessionStorage.removeItem(SW);
+      return !!v && v.to === homePath(location.pathname) && Date.now() - v.t < 20000;
+    } catch (e) { return false; }
+  }
+
   function clip(p, d) { if (p >= 1) return 'none'; var v = (100 - 100 * p); return d === 'v' ? 'inset(0 0 ' + v + '% 0)' : 'inset(0 ' + v + '% 0 0)'; }
 
   function render(t) {
@@ -51,7 +69,8 @@
   ready.then(function () {
     window.__zhHero = { T: T, total: T.total, seek: render };
     var seen = false; try { seen = sessionStorage.getItem('zhHeroShown') === '1' && !/[?&]intro=1/.test(location.search); } catch (e) {}
-    if (reduce || (seen && !capture)) { settle(); return; }
+    var sw = viaSwitch();
+    if (reduce || (seen && !capture && !sw)) { settle(); return; }
     if (capture) { render(0); return; }
     try { sessionStorage.setItem('zhHeroShown', '1'); } catch (e) {}
     var t0 = performance.now();
