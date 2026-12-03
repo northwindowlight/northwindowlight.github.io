@@ -1,14 +1,16 @@
 /* North Window Light — English home hero. Warm paper #ECE7DC, ink #1B1713, only "Light" in vermilion #C2381F */
-@font-face{font-family:"NWL Latin";font-weight:900;font-style:normal;font-stretch:62% 100%;font-display:block;src:url("fonts/nwl-latin-900.woff2") format("woff2")}
-@font-face{font-family:"NWL Latin";font-weight:500;font-style:normal;font-display:block;src:url("fonts/nwl-latin-500.woff2") format("woff2")}
+@font-face{font-family:"NWL Serif";font-style:normal;font-weight:500 700;font-display:block;src:url("fonts/nwl-serif-up.woff2") format("woff2")}
+@font-face{font-family:"NWL Serif";font-style:italic;font-weight:500 700;font-display:block;src:url("fonts/nwl-serif-it.woff2") format("woff2")}
 
-html.en-home{--h-bg:#ECE7DC;--h-ink:#1B1713;--h-accent:#C2381F;--h-line:rgba(27,23,19,.16);--h-pre:#1B1713;--h-pre-fg:#ECE7DC;--h-f:"NWL Latin",system-ui,sans-serif;--h-pad:clamp(16px,2vw,32px);
+html.en-home{--h-bg:#ECE7DC;--h-ink:#1B1713;--h-accent:#C2381F;--h-line:rgba(27,23,19,.16);--h-pre:#1B1713;--h-pre-fg:#ECE7DC;--h-pad:clamp(16px,2vw,32px);
+  --h-f:"Helvetica Neue","Avenir Next",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --h-serif:"NWL Serif","Cormorant Garamond",Georgia,"Times New Roman",serif;--h-w:700;
   /* shared site variables: the whole English home page follows the warm paper palette */
   --paper:#ECE7DC;--ink:#1B1713;--accent:#C2381F;--line:#1B17132e;--muted:#6B6458;background:#ECE7DC;color:#1B1713}
 html.en-home .folio-meta{border-bottom-color:#1B171345}
 html.en-home body.en-home{margin:0;background:var(--h-bg);color:var(--h-ink)}
 body.en-home.is-locked{overflow:hidden}
-.en-stage :is(a,p,h1,span,div,header,em),.en-pre :is(p,span,b,div){font-family:var(--h-f)}
+.en-stage :is(a,p,header,div),.en-pre :is(p,span,b,div){font-family:var(--h-f)}
 
 .en-stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--h-bg);color:var(--h-ink)}
 
@@ -17,15 +19,18 @@ body.en-home.is-locked{overflow:hidden}
 .en-grid .g2{left:62.5%;top:0;bottom:0;width:1px;clip-path:inset(0 0 100% 0)}
 .en-grid .g3{left:0;right:0;top:50%;height:1px;clip-path:inset(0 100% 0 0)}
 
-/* Oversized words, cropped by all four edges: North hangs from the top-left, Light is anchored to the bottom-left,
-   Window sits between them and is cropped on the right. Sizes follow both viewport width and height. */
-html.en-home{--h-S:min(29.6vw,47.3vh)}
-.en-type{position:absolute;inset:0;margin:0;font-weight:900;color:var(--h-ink);line-height:1;z-index:1;pointer-events:none;opacity:0}
-.en-type span{position:absolute;display:block;white-space:nowrap;font-size:var(--h-S);letter-spacing:-.012em;line-height:1;font-weight:900;font-variation-settings:"wdth" 80}
-.en-type em{font-style:normal;color:var(--h-accent)}
-.en-type .w1{left:-.05em;top:-.2em}
-.en-type .w2{right:-.08em;top:calc(50% - .5em)}
-.en-type .w3{left:-.06em;bottom:-.2em}
+/* Oversized words, cropped by the screen edges. Each word has its own size (--f*) and baseline (--b*), so the three rows
+   interlock: North hangs from the top, Window crosses the middle and bleeds right, Light (italic) sits on the bottom edge. */
+html.en-home{--vh:1vh;--d:min(.625vw,var(--vh));--asc:.8185;--fN:calc(40.8*var(--d));--fW:calc(49*var(--d));--fL:calc(39.4*var(--d));--bN:calc(26.5*var(--d));--bL:calc(100*var(--vh) - 7.5*var(--d));--bW:calc((var(--bN) + var(--bL)) / 2 + 2*var(--d))}
+@supports (height:1svh){html.en-home{--vh:1svh}}
+.en-type{position:absolute;inset:0;margin:0;color:var(--h-ink);z-index:1;pointer-events:none;opacity:0}
+.en-type .w{position:absolute;display:block;white-space:nowrap;font-family:var(--h-serif);font-weight:var(--h-w);line-height:1;letter-spacing:-.025em;font-variant-ligatures:none;font-kerning:none}
+.en-type .l{display:inline-block;will-change:transform}
+.en-type .brk{display:none}
+.en-type em{font-style:italic;color:var(--h-accent)}
+.en-type .w1{font-size:var(--fN);left:-.035em;top:calc(var(--bN) - var(--asc) * var(--fN))}
+.en-type .w2{font-size:var(--fW);right:-.07em;top:calc(var(--bW) - var(--asc) * var(--fW))}
+.en-type .w3{font-size:var(--fL);left:-.05em;top:calc(var(--bL) - var(--asc) * var(--fL))}
 
 .en-nav{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:20px var(--h-pad) 0;color:#D1D0C9;mix-blend-mode:difference;font-size:13px;font-weight:500;letter-spacing:.02em;opacity:0}
 .en-nav a{color:inherit;text-decoration:none}
@@ -33,15 +38,14 @@ html.en-home{--h-S:min(29.6vw,47.3vh)}
 .en-nav .nl a:nth-child(2){position:absolute;left:calc(12.5% + 10px)}
 .en-nav .nl a:nth-child(3){position:absolute;left:calc(37.5% + 10px)}
 .en-nav .nl a:nth-child(4){position:absolute;left:calc(62.5% + 10px)}
-.en-nav .plus{font-weight:900;font-size:20px;line-height:1;margin-right:2px}
+.en-nav .plus{font-weight:700;font-size:20px;line-height:1;margin-right:2px}
 .en-nav .nr{display:flex;gap:28px}
-.en-nav .nr a[lang="zh-CN"]{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif}
 
 .en-s{position:absolute;z-index:4;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.02em;color:var(--h-ink);opacity:0}
-.en-s.cap{left:calc(var(--h-S) * 2.25 + 34px);bottom:calc(var(--h-pad) + 36px)}
+.en-s.cap{left:calc(var(--fL) * 1.95 + 40px);bottom:calc(var(--h-pad) + 36px)}
 .en-s.cap b{display:block;font-weight:500}
-.en-s.desc{left:calc(var(--h-S) * 2.25 + 34px);bottom:calc(var(--h-pad) + 108px);font-size:clamp(14px,1.2vw,19px);line-height:1.55;width:calc(100vw - var(--h-S) * 2.25 - 34px - var(--h-pad) - 8px);max-width:24em;font-weight:500;letter-spacing:.005em}
-.en-s.down{left:calc(var(--h-S) * 2.25 + 34px);bottom:var(--h-pad)}
+.en-s.desc{left:calc(var(--fL) * 1.95 + 40px);bottom:calc(var(--h-pad) + 108px);font-size:clamp(14px,1.2vw,19px);line-height:1.55;width:calc(100vw - var(--fL) * 1.95 - 40px - var(--h-pad) - 8px);max-width:24em;font-weight:500;letter-spacing:.005em}
+.en-s.down{left:calc(var(--fL) * 1.95 + 40px);bottom:var(--h-pad)}
 .en-s a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 .en-pre{position:fixed;inset:0;z-index:9000;background:var(--h-bg);color:var(--h-ink);will-change:transform,opacity}
@@ -52,20 +56,21 @@ html.en-home{--h-S:min(29.6vw,47.3vh)}
 .en-pre .pn b{font-weight:500;font-variant-numeric:tabular-nums}
 
 @media (max-width:768px){
-  html.en-home{--h-S:min(36vw,34vh)}
+  /* phone: four tight rows (North / Win-dow / Light) fill the screen; the text sits in the one clear band.
+     --m is the size unit: full width on normal phones, limited by height on short ones. */
+  html.en-home{--m:min(1vw,calc(.47*var(--vh)));--fN:calc(44*var(--m));--fW:calc(63*var(--m));--fL:calc(56*var(--m));--bN:calc(31.3*var(--m));--bW:calc(77*var(--m));--bL:calc(100*var(--vh) - 6*var(--m))}
   .en-grid .g1{left:50%}
   .en-grid .g2{display:none}
-  .en-type span{font-variation-settings:"wdth" 66}
-  .en-type .w1{left:-.05em;top:-.2em;font-size:calc(var(--h-S) * 1.12)}
-  .en-type .w2{right:-.05em;top:calc(50% - .5em)}
-  .en-type .w3{left:-.06em;bottom:-.2em;font-size:calc(var(--h-S) * 1.34)}
+  .en-type .w{letter-spacing:-.03em}
+  .en-type .brk{display:block;height:0}
+  .en-type .w2 .l.f{margin-left:0!important}
+  .en-type .w2{line-height:.75;left:-.04em;right:auto;top:calc(var(--bW) - .6935 * var(--fW))}
   .en-nav{font-size:12px;padding-top:16px}
   .en-nav .nl a:nth-child(2){left:calc(var(--h-pad) + 40px)}
   .en-nav .nl a:nth-child(3){left:calc(var(--h-pad) + 96px)}
   .en-nav .nl a:nth-child(4){display:none}
   .en-s.cap{display:none}
-  /* text lives in the clear band between "Window" and "Light" */
-  .en-s.desc{left:var(--h-pad);right:auto;top:calc(var(--h-S) * .71 + 44px);bottom:auto;width:min(72vw,300px);font-size:13px;line-height:1.6;max-width:none}
-  .en-s.down{left:var(--h-pad);top:calc(50% + var(--h-S) * .334 + 48px);bottom:auto}
+  .en-s.desc{left:var(--h-pad);right:auto;top:calc(129.5*var(--m));bottom:auto;width:min(90vw,340px);font-size:13px;line-height:1.6;max-width:none}
+  .en-s.down{left:var(--h-pad);top:calc(129.5*var(--m) + 76px);bottom:auto}
 }
 @media (prefers-reduced-motion:reduce){.en-pre{display:none}}
