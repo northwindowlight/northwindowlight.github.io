@@ -20,7 +20,9 @@ body.zh-home.is-locked{overflow:hidden}
 .zh-type{position:absolute;inset:0;margin:0;font-weight:900;color:var(--h-ink);line-height:1;z-index:1;pointer-events:none;opacity:0}
 .zh-type span{position:absolute;display:block;white-space:nowrap;font-size:var(--h-S);letter-spacing:0;line-height:1;font-weight:900}
 .zh-type em{font-style:normal;color:var(--h-accent)}
-html.zh-home{--h-S:min(36vw,57vh)}
+/* --vh follows the same viewport as .zh-stage (100svh), so type is sized to the visible hero, not the large 100vh */
+html.zh-home{--vh:1vh;--h-S:min(36vw,calc(57*var(--vh)))}
+@supports (height:1svh){html.zh-home{--vh:1svh}}
 .zh-type .c1{left:-.09em;top:-.16em}
 .zh-type .c2{left:.91em;top:-.16em}
 .zh-type .c3{right:-.1em;top:.78em}
@@ -52,7 +54,7 @@ html.zh-home{--h-S:min(36vw,57vh)}
 .zh-pre .pn b{font-weight:900;font-variant-numeric:tabular-nums}
 
 @media (max-width:768px){
-  html.zh-home{--h-S:min(80vw,36.9vh)}
+  html.zh-home{--h-S:min(80vw,calc(36.9*var(--vh)))}
   .zh-grid .g1{left:50%}
   .zh-grid .g2{display:none}
   .zh-type .c1{left:-.07em;top:-.2em}
